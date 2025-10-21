@@ -1,5 +1,25 @@
-<div style="border:2px solid #222; padding:12px; margin:12px 0;">
-<h2 style="margin-top:0;">APP COMPONENT (genitore)</h2>
-<p>Messaggio che voglio inviare al figlio: <strong>{{ messaggio }}</strong></p>
-<app-componente1 [testo]="messaggio"></app-componente1>
+<div class="container">
+  <h1>Lista Post</h1>
+
+  <!-- ESERCIZIO 3: Contatore post visualizzati -->
+  <p *ngIf="posts.length > 0" class="contatore">
+    Post visualizzati: <strong>{{ postsVisibili.length }}</strong> su <strong>{{ posts.length }}</strong>
+  </p>
+
+  <!-- ESERCIZIO 2: Messaggio quando array è vuoto -->
+  <p *ngIf="posts.length === 0" class="messaggio-vuoto">
+    Nessun post disponibile
+  </p>
+
+  <!-- Messaggio quando ci sono post ma nessuno passa il filtro -->
+  <p *ngIf="postsVisibili.length === 0 && posts.length > 0" class="messaggio-filtrato">
+    Nessun post soddisfa i criteri di visualizzazione
+  </p>
+
+  <!-- ESERCIZIO 1: Mostra solo post con testo <= 20 caratteri -->
+  <app-post
+    *ngFor="let p of postsVisibili"
+    [titolo]="p.titolo"
+    [testo]="p.testo">
+  </app-post>
 </div>
